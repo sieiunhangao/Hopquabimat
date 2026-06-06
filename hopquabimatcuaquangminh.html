@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hộp Quà Của Quang Minh</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Arial', sans-serif;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        .gift-box {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, #FF6B6B, #FF8E72);
+            border-radius: 10px;
+            margin: 0 auto 30px;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .gift-box::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 160px;
+            height: 25px;
+            background: linear-gradient(45deg, #FFD93D, #FFF568);
+            border-radius: 50%;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .gift-box::after {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 60px;
+            background: linear-gradient(45deg, #FFD93D, #FFF568);
+            border-radius: 50%;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .gift-text {
+            position: relative;
+            z-index: 1;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .title {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .prank-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 9999;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .prank-overlay.show {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .middle-finger {
+            font-size: 200px;
+            animation: shake 0.5s ease infinite;
+            margin-bottom: 30px;
+        }
+
+        @keyframes shake {
+            0%, 100% {
+                transform: rotate(0deg) scale(1);
+            }
+            50% {
+                transform: rotate(-10deg) scale(1.05);
+            }
+        }
+
+        .prank-text {
+            color: #FF6B6B;
+            font-size: 48px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.3);
+            animation: bounce 0.8s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            font-size: 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            transform: scale(1.1);
+            background: #FF6B6B;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">🎁 Hộp Quà Của Quang Minh 🎁</h1>
+        <p style="color: white; margin-bottom: 30px; font-size: 18px;">Tặng riêng cho bạn 💝</p>
+        <div class="gift-box" id="giftBox">
+            <span class="gift-text">BẤM VÀO!</span>
+        </div>
+    </div>
+
+    <div class="prank-overlay" id="prankOverlay">
+        <button class="close-btn" onclick="closePrank()">✕</button>
+        <div class="middle-finger">🖕</div>
+        <div class="prank-text">Lêu Lêu, Troll Việt Nam</div>
+    </div>
+
+    <script>
+        const giftBox = document.getElementById('giftBox');
+        const prankOverlay = document.getElementById('prankOverlay');
+
+        giftBox.addEventListener('click', function() {
+            prankOverlay.classList.add('show');
+            // Tự động đóng sau 5 giây nếu người dùng không đóng
+            setTimeout(() => {
+                if (prankOverlay.classList.contains('show')) {
+                    closePrank();
+                }
+            }, 5000);
+        });
+
+        function closePrank() {
+            prankOverlay.classList.remove('show');
+        }
+
+        // Đóng khi bấm ở ngoài overlay
+        prankOverlay.addEventListener('click', function(e) {
+            if (e.target === prankOverlay) {
+                closePrank();
+            }
+        });
+
+        // Đóng bằng phím ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && prankOverlay.classList.contains('show')) {
+                closePrank();
+            }
+        });
+    </script>
+</body>
+</html>
